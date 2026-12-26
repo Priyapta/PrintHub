@@ -1,0 +1,13 @@
+[package]
+name = "printer-cli"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "printhub"
+path = "src/main.rs"
+
+[dependencies]
+printer-core = { path = "../printer-core" }
+printer-engine = { path = "../printer-engine" }

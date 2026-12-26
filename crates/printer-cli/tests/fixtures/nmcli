@@ -1,0 +1,12 @@
+#!/bin/sh
+# Synthetic nmcli fixture. No system commands or network access.
+if [ "$*" != '--colors no --wait 10 --mode tabular --fields IN-USE,SSID,SIGNAL,SECURITY device wifi list --rescan auto' ]; then
+    exit 99
+fi
+case "$PRINTHUB_TEST_WIFI" in
+    success) printf 'IN-USE  SSID                  SIGNAL  SECURITY\n*       Rumah Sintetis        90      WPA2\n        DIRECT-Test-Printer   75      WPA2\n        Bad\033[31mSSID        10      --\n' ;;
+    empty) exit 0 ;;
+    failure) printf 'Synthetic NetworkManager failure\n' >&2; exit 10 ;;
+    invalid) printf '\377' ;;
+    *) exit 98 ;;
+esac

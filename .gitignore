@@ -1,0 +1,4 @@
+/target/
+
+# Local document; synthetic test fixtures are tracked separately.
+/contoh-a.pdf

@@ -1,0 +1,22 @@
+#!/bin/sh
+printf '%s\n' "$*" >> "$PRINTHUB_FAKE_CALLS"
+original=11111111-1111-1111-1111-111111111111
+target=22222222-2222-2222-2222-222222222222
+case "$*" in
+    '--wait 10 -g GENERAL.CON-UUID device show wlo1')
+        if [ -f "$PRINTHUB_FAKE_ACTIVE" ]; then
+            IFS= read -r current < "$PRINTHUB_FAKE_ACTIVE"
+            printf '%s\n' "$current"
+        else
+            printf '%s\n' "$original"
+        fi ;;
+    '--ask --wait 30 device wifi connect Printer Test ifname wlo1')
+        case "$PRINTHUB_FAKE_MODE" in connect-fail|fail-both) exit 10 ;; esac
+        printf '%s\n' "$target" > "$PRINTHUB_FAKE_ACTIVE" ;;
+    '--wait 10 --escape no -g 802-11-wireless.ssid connection show uuid 22222222-2222-2222-2222-222222222222')
+        printf 'Printer Test\n' ;;
+    '--wait 30 connection up uuid 11111111-1111-1111-1111-111111111111 ifname wlo1')
+        case "$PRINTHUB_FAKE_MODE" in restore-fail|fail-both) exit 10 ;; esac
+        printf '%s\n' "$original" > "$PRINTHUB_FAKE_ACTIVE" ;;
+    *) exit 99 ;;
+esac

@@ -1,0 +1,10 @@
+[package]
+name = "printer-engine"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+printer-core = { path = "../printer-core" }
+mdns-sd = { version = "=0.23.1", default-features = false }
+ureq = { version = "=3.1.2", default-features = false, features = ["rustls"] }
